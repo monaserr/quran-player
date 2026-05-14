@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>القرآن الكريم — الشيخ عبد الباسط عبد الصمد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════
+       HEADER — floating glass nav
+  ════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="logo">
+        <span class="logo-ar">القرآن الكريم</span>
+        <span class="logo-by">الشيخ عبد الباسط عبد الصمد</span>
+      </a>
+
+      <div class="header-divider"></div>
+
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="ابحث عن سورة...">
+      </div>
+
+      <div class="header-end"></div>
+
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════
+       BANNER — hero
+  ════════════════════════════════════ -->
+  <div class="banner">
+    <div class="wrap banner-inner">
+      <div class="banner-left">
+        <div class="basmala">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>
+        <div class="banner-meta">استمع إلى القرآن الكريم كاملاً بصوت الشيخ عبد الباسط عبد الصمد — تلاوة مرتلة — رواية حفص عن عاصم</div>
+        <div class="banner-chips">
+          <div class="hstat"><span class="hstat-num" id="totalCount">114</span><span class="hstat-lbl">سورة</span></div>
+          <div class="hstat"><span class="hstat-num">6,236</span><span class="hstat-lbl">آية</span></div>
+          <div class="hstat"><span class="hstat-num">30</span><span class="hstat-lbl">جزء</span></div>
+          <div class="hstat"><span class="hstat-num">مرتل</span><span class="hstat-lbl">النوع</span></div>
+        </div>
+      </div>
+      <div class="banner-right">﴿﴾</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       PLAYER BAR — floating glass bottom
+  ════════════════════════════════════ -->
+  <div class="player-bar" id="playerBar">
+    <div class="player-inner">
+
+      <span class="player-badge">يُشغَّل الآن</span>
+
+      <div class="player-info">
+        <span class="player-name" id="playerName">—</span>
+        <span class="player-sub"  id="playerSub"></span>
+      </div>
+
+      <div class="player-controls">
+        <button class="ctrl" id="btnPrev" title="السابق">⏮</button>
+        <button class="ctrl play" id="btnPlay">▶</button>
+        <button class="ctrl" id="btnNext" title="التالي">⏭</button>
+        <button class="ctrl" id="btnRepeat" title="تكرار">↺</button>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-track" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-times">
+          <span id="timeElapsed">0:00</span>
+          <span id="timeDuration">0:00</span>
+        </div>
+      </div>
+
+      <div class="vol-area">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <input type="range" id="volSlider" min="0" max="100" value="80">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════════ -->
+  <div class="main-content">
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <span class="section-label">سور القرآن الكريم</span>
+        <span class="count-badge" id="countBadge">114 سورة</span>
+      </div>
+
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="makki">مكية</button>
+        <button class="filter-btn" data-filter="madani">مدنية</button>
+      </div>
+
+      <div class="view-group">
+        <button class="view-btn active" data-view="grid" id="vGrid" title="شبكة">⊞</button>
+        <button class="view-btn"        data-view="list" id="vList" title="قائمة">☰</button>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="surahs-grid" id="surahsGrid"></div>
+
+    <!-- List -->
+    <div class="surahs-list" id="surahsList"></div>
+
+    <!-- Empty -->
+    <div class="empty-state" id="emptyState">
+      <span class="empty-icon">🔍</span>
+      <span class="empty-text">لا توجد نتائج مطابقة</span>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════
+       AUDIO
+  ════════════════════════════════════ -->
+  <audio id="audio"></audio>
+
+  <!-- ═══════════════════════════════════
+       SCRIPTS
+  ════════════════════════════════════ -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

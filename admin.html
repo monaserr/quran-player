@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإدارة — القرآن الكريم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lateef:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════
+       LOGIN
+  ════════════════════════════════════ -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div class="login-logo">الإدارة</div>
+      <div class="login-sub">القرآن الكريم — الشيخ عبد الباسط عبد الصمد</div>
+      <div class="login-error" id="loginError">اسم المستخدم أو كلمة المرور غير صحيحة</div>
+      <div class="field">
+        <label>اسم المستخدم</label>
+        <input type="text" id="loginUser" placeholder="admin" autocomplete="username">
+      </div>
+      <div class="field">
+        <label>كلمة المرور</label>
+        <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn-login" onclick="doLogin()">دخول</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       APP
+  ════════════════════════════════════ -->
+  <div id="app">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-brand-name">القرآن الكريم</div>
+        <div class="sb-brand-sub">لوحة الإدارة</div>
+      </div>
+
+      <nav class="sb-nav">
+        <div class="sb-group-label">القائمة</div>
+
+        <a class="sb-link active" onclick="showPage('dashboard', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+          </svg>
+          الرئيسية
+        </a>
+
+        <a class="sb-link" onclick="showPage('surahs', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          إدارة السور
+        </a>
+
+        <div class="sb-group-label">النظام</div>
+
+        <a class="sb-link" onclick="showPage('settings', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          الإعدادات
+        </a>
+      </nav>
+
+      <div class="sb-footer">
+        <div class="sb-avatar">أ</div>
+        <div class="sb-user-info">
+          <div class="sb-user-name">المدير</div>
+          <div class="sb-user-role">مشرف النظام</div>
+        </div>
+        <button class="sb-logout" onclick="doLogout()" title="خروج">⏏</button>
+      </div>
+    </aside>
+
+    <!-- ── Main ── -->
+    <div class="main-area">
+
+      <!-- Topbar -->
+      <div class="topbar">
+        <span class="topbar-title" id="pageTitle">لوحة الرئيسية</span>
+        <div class="topbar-right">
+          <a href="index.html" target="_blank" class="btn secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            عرض الموقع
+          </a>
+        </div>
+      </div>
+
+      <div class="page-body">
+
+        <!-- ══ DASHBOARD ══ -->
+        <div class="page active" id="pg-dashboard">
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon g">📖</div>
+              <div><div class="stat-num" id="s-total">—</div><div class="stat-label">إجمالي السور</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon au">🕌</div>
+              <div><div class="stat-num" id="s-makki">—</div><div class="stat-label">سور مكية</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon b">🌙</div>
+              <div><div class="stat-num" id="s-madani">—</div><div class="stat-label">سور مدنية</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon r">✨</div>
+              <div><div class="stat-num" id="s-ayat">—</div><div class="stat-label">إجمالي الآيات</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">نظرة سريعة على السور</span>
+              <button class="btn primary" onclick="showPage('surahs', document.querySelectorAll('.sb-link')[1])">
+                إدارة السور ←
+              </button>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>#</th><th>السورة</th><th>الآيات</th><th>النوع</th><th>الملف</th>
+                  </tr>
+                </thead>
+                <tbody id="recentBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ══ SURAHS ══ -->
+        <div class="page" id="pg-surahs">
+
+          <div class="tbl-toolbar">
+            <div class="tbl-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+              <input type="text" id="tblSearch" placeholder="ابحث باسم السورة...">
+            </div>
+
+            <select class="filter-select" id="typeFilter">
+              <option value="all">الكل</option>
+              <option value="makki">مكية</option>
+              <option value="madani">مدنية</option>
+            </select>
+
+            <button class="btn primary" onclick="openAdd()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              إضافة سورة
+            </button>
+
+            <button class="btn danger" onclick="resetDefaults()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              استعادة الافتراضي
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">
+                قائمة السور
+                <span id="tblCount" style="font-size:11px;color:var(--muted);font-weight:400;margin-right:6px"></span>
+              </span>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th style="width:50px">#</th>
+                    <th>السورة</th>
+                    <th style="width:80px">الآيات</th>
+                    <th style="width:90px">النوع</th>
+                    <th>الملف</th>
+                    <th style="width:90px"></th>
+                  </tr>
+                </thead>
+                <tbody id="tblBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="pagination" id="pgBar"></div>
+
+        </div>
+
+        <!-- ══ SETTINGS ══ -->
+        <div class="page" id="pg-settings">
+
+          <div class="card settings-max">
+            <div class="card-head"><span class="card-title">إعدادات عامة</span></div>
+            <div class="card-body">
+
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">تشغيل تلقائي للسورة التالية</div>
+                  <div class="setting-desc">بعد انتهاء كل سورة يشغل التالية</div>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" checked>
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">تغيير كلمة المرور</div>
+                  <div class="setting-desc">تغيير بيانات دخول لوحة الإدارة</div>
+                </div>
+                <button class="btn secondary" onclick="openModal('passModal')">تغيير</button>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="card settings-max">
+            <div class="card-head"><span class="card-title">معلومات النظام</span></div>
+            <div class="card-body" style="padding:0">
+              <table class="tbl">
+                <tr><td style="color:var(--muted);width:180px">إصدار الموقع</td><td><strong>3.0</strong></td></tr>
+                <tr><td style="color:var(--muted)">عدد السور</td><td><strong id="sys-count">—</strong></td></tr>
+                <tr><td style="color:var(--muted)">مكان التخزين</td><td><strong>localStorage</strong></td></tr>
+                <tr><td style="color:var(--muted)">القارئ</td><td><strong>الشيخ عبد الباسط عبد الصمد</strong></td></tr>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div><!-- /page-body -->
+    </div><!-- /main-area -->
+  </div><!-- /app -->
+
+  <!-- ═══════════════════════════════════
+       MODALS
+  ════════════════════════════════════ -->
+
+  <!-- Add / Edit -->
+  <div class="overlay" id="surahModal">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-title" id="modalTitle">إضافة سورة</span>
+        <button class="modal-close" onclick="closeModal('surahModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row two-col">
+          <div>
+            <label>رقم السورة *</label>
+            <input type="number" id="fNum" min="1" max="300" placeholder="مثال: 1">
+          </div>
+          <div>
+            <label>عدد الآيات *</label>
+            <input type="number" id="fAyat" min="1" max="300" placeholder="مثال: 7">
+          </div>
+        </div>
+        <div class="form-row">
+          <label>اسم السورة *</label>
+          <input type="text" id="fName" placeholder="مثال: الفاتحة">
+        </div>
+        <div class="form-row">
+          <label>النوع</label>
+          <select id="fType">
+            <option value="makki">مكية</option>
+            <option value="madani">مدنية</option>
+          </select>
+        </div>
+        <div class="form-hint">
+          اسم الملف سيكون تلقائياً: <strong>سورة [الاسم].mp3</strong> داخل فولدر <strong>صوتيات</strong>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn secondary" onclick="closeModal('surahModal')">إلغاء</button>
+        <button class="btn primary"   onclick="saveSurah()">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm -->
+  <div class="overlay" id="delModal">
+    <div class="modal" style="max-width:360px">
+      <div class="modal-head">
+        <span class="modal-title">تأكيد الحذف</span>
+        <button class="modal-close" onclick="closeModal('delModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="confirm-body">
+          <div class="confirm-icon">🗑️</div>
+          <div class="confirm-msg">
+            هل تريد حذف<br>
+            <span class="confirm-name" id="delName"></span>؟<br>
+            <span style="font-size:12px;color:var(--muted)">لا يمكن التراجع عن هذا الإجراء</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn secondary" onclick="closeModal('delModal')">إلغاء</button>
+        <button class="btn danger"    onclick="confirmDel()">حذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Password -->
+  <div class="overlay" id="passModal">
+    <div class="modal" style="max-width:360px">
+      <div class="modal-head">
+        <span class="modal-title">تغيير كلمة المرور</span>
+        <button class="modal-close" onclick="closeModal('passModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label>كلمة المرور الحالية</label>
+          <input type="password" id="oldPass">
+        </div>
+        <div class="form-row">
+          <label>كلمة المرور الجديدة</label>
+          <input type="password" id="newPass">
+        </div>
+        <div class="form-row">
+          <label>تأكيد كلمة المرور</label>
+          <input type="password" id="confPass">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn secondary" onclick="closeModal('passModal')">إلغاء</button>
+        <button class="btn primary"   onclick="changePass()">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ═══════════════════════════════════
+       SCRIPTS
+  ════════════════════════════════════ -->
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+
+</body>
+</html>
